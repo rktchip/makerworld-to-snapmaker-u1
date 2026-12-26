@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 This project follows the principles of **Keep a Changelog** and uses **Semantic Versioning**.
 
+## [Unreleased]
+
+### Fixed
+
+- Mapped converted filament slots onto Snapmaker U1 system presets so Snapmaker Orca no longer shows the Customized Preset dialog for preserved Bambu filament names.
+- Restored Preserve-mode per-filament temperatures, fans, plate temperatures and related values from the source project, including 8-slot projects whose converted arrays previously kept only the 4-slot U1 template length.
+- Replaced Bambu filament start/end G-code with the mapped U1 system preset G-code and kept those G-code keys out of per-slot `different_settings_to_system` entries.
+
+### Improved
+
+- Clamped carried nozzle, bed and volumetric-speed values to the Snapmaker U1 limits.
+- Selected U1 system filament presets for 0.2 mm, 0.4 mm, 0.6 mm and 0.8 mm nozzles.
+
+---
+
 ## [1.10.2] - 2026-12-23
 
 ### Fixed

@@ -210,6 +210,16 @@ async function buildU1Project(input, opts = {}) {
         );
 
 // -----------------------------------------------------------------------------
+// Map filament slots onto U1 system presets
+// -----------------------------------------------------------------------------
+  const systemFilamentMapReport = applyU1SystemFilamentMapping(
+    combined,
+    origSettings,
+    converterOptions,
+    targetNozzle?.nozzleDiameter || combined.printer_variant || null
+  );
+
+// -----------------------------------------------------------------------------
 // Assemble final Project object
 // -----------------------------------------------------------------------------
   const project = sourceProject;
@@ -265,6 +275,7 @@ async function buildU1Project(input, opts = {}) {
     processPreset: processPresetReport,
     processMerge: processMergeReport,
     filamentPreset: filamentPresetReport,
+    systemFilamentMap: systemFilamentMapReport,
     customPrinterProfile: customPrinterProfileReport,
   };
 

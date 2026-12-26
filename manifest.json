@@ -39,6 +39,8 @@
 
         "u1_custom_printer_profiles.js",
         "u1_filament_merge.js",
+        "u1_system_filament_presets.js",
+        "u1_filament_system_map.js",
         "u1_project_merge.js",
         "u1_profile_resolver.js",
         "u1_compatibility.js",
