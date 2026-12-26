@@ -6,7 +6,7 @@ Run the dependency-free tests with Node.js 18 or newer (not required to build or
 node --test tests/*.test.cjs
 ```
 
-`tests/filament-system-map.test.cjs` converts `tests/fixtures/original-makerworld.3mf` and checks that Preserve mode writes U1 system filament presets, carries the source temperatures/fans as listed overrides, and matches the verified filament settings.
+`tests/filament-system-map.test.cjs` converts `tests/fixtures/original-makerworld.3mf`. Preserve and Force Generic must match upstream main output. The opt-in Map to U1 system presets mode must write U1 system filament presets, carry the source temperatures/fans as listed overrides, and match the verified filament settings.
 
 The tests execute production settings, the shared output workflow through both MakerWorld and local entry points, background handlers and report formatters with browser API stubs. Coverage includes all three methods, default/legacy migration and explicit precedence, settings save/hints, Firefox binary transport, filename normalization and retry failures, messaging errors, retained error code `U1-DL-005`, diagnostic methods/status, forced-state storage fallback, filename listener cleanup, and package script wiring.
 

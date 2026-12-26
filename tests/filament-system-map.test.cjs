@@ -90,12 +90,26 @@ async function convertFixture(context, options = {}) {
   return settings;
 }
 
-test('Preserve conversion maps MakerWorld filaments onto U1 system presets', async () => {
+function readFixtureJson(name) {
+  return JSON.parse(readFileSync(join(__dirname, 'fixtures', name), 'utf8'));
+}
+
+test('Preserve conversion stays unchanged from upstream main', async () => {
   const context = loadConverterContext();
   const settings = await convertFixture(context, { filamentPresetMode: 'preserve' });
-  const expected = JSON.parse(
-    readFileSync(join(__dirname, 'fixtures/fixed-verified-filament-settings.json'), 'utf8')
-  );
+  assert.deepEqual(settings, readFixtureJson('main-preserve-project-settings.json'));
+});
+
+test('Force Generic conversion stays unchanged from upstream main', async () => {
+  const context = loadConverterContext();
+  const settings = await convertFixture(context, { filamentPresetMode: 'force_generic' });
+  assert.deepEqual(settings, readFixtureJson('main-force_generic-project-settings.json'));
+});
+
+test('Map to U1 system presets writes system names and keeps author tuning', async () => {
+  const context = loadConverterContext();
+  const settings = await convertFixture(context, { filamentPresetMode: 'map_u1_system' });
+  const expected = readFixtureJson('fixed-verified-filament-settings.json');
   const source = JSON.parse(
     await (await JSZip.loadAsync(readFileSync(join(__dirname, 'fixtures/original-makerworld.3mf'))))
       .file('Metadata/project_settings.config')
@@ -149,21 +163,6 @@ test('Preserve conversion maps MakerWorld filaments onto U1 system presets', asy
   }
 });
 
-test('Force Generic conversion uses U1 Generic system presets without author overrides', async () => {
-  const context = loadConverterContext();
-  const settings = await convertFixture(context, { filamentPresetMode: 'force_generic' });
-
-  assert.deepEqual(
-    settings.filament_settings_id,
-    Array.from({ length: 8 }, () => 'Generic PLA @U1 0.4 nozzle')
-  );
-  assert.deepEqual(
-    settings.filament_max_volumetric_speed,
-    Array.from({ length: 8 }, () => '12')
-  );
-  assert.deepEqual(settings.different_settings_to_system.slice(1, 9), Array.from({ length: 8 }, () => ''));
-});
-
 test('mapping helpers clamp U1 limits and pick nozzle-specific presets', () => {
   const context = loadConverterContext();
   const notes = [];
@@ -189,4 +188,14 @@ test('mapping helpers clamp U1 limits and pick nozzle-specific presets', () => {
     context.pickU1SystemFilamentPreset('Generic PETG @BBL X1C', 'PETG', '0.8'),
     'Generic PETG @U1 0.8 nozzle'
   );
+});
+
+test('options page offers the opt-in U1 system preset mapping mode', () => {
+  const html = readFileSync(join(root, 'options.html'), 'utf8');
+  assert.match(html, /<option value="preserve">/);
+  assert.match(html, /<option value="force_generic">/);
+  assert.match(html, /<option value="map_u1_system">Map to U1 system presets, keep author tuning<\/option>/);
+  assert.match(html, /Preserve keeps custom or vendor source presets/);
+  assert.match(html, /Force Generic converts every slot/);
+  assert.match(html, /Map to U1 system presets writes matching Snapmaker U1 system preset names/);
 });

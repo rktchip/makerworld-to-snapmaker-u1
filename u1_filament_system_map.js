@@ -1,3 +1,4 @@
+// Optional mapping used only when filamentPresetMode is "map_u1_system".
 // Maps every filament slot onto a Snapmaker U1 system filament preset so
 // Snapmaker Orca can open the project without the "Customized Preset" dialog.
 //
@@ -271,7 +272,11 @@ function applyU1SystemFilamentMapping(
     slots: [],
   };
 
-  if (!combined || typeof getU1SystemFilamentPreset !== 'function') {
+  if (
+    !combined ||
+    typeof getU1SystemFilamentPreset !== 'function' ||
+    options.filamentPresetMode !== 'map_u1_system'
+  ) {
     return report;
   }
 
@@ -296,8 +301,6 @@ function applyU1SystemFilamentMapping(
     nozzleDiameter,
     combined.printer_variant
   );
-  const forceGeneric = options.filamentPresetMode === 'force_generic';
-  const carryAuthorValues = !forceGeneric;
   const newIds = [];
   const newDiffs = [];
   const carried = {};
@@ -315,7 +318,7 @@ function applyU1SystemFilamentMapping(
       (Array.isArray(combined.filament_type) ? combined.filament_type[i] : '') ||
       'PLA';
 
-    const target = forceGeneric || !hasSource
+    const target = !hasSource
       ? pickU1SystemFilamentPreset(`Generic ${sourceType}`, sourceType, nozzle)
       : pickU1SystemFilamentPreset(sourceName, sourceType, nozzle);
 
@@ -325,7 +328,7 @@ function applyU1SystemFilamentMapping(
 
     newIds.push(preset.name || target);
 
-    if (carryAuthorValues && hasSource) {
+    if (hasSource) {
       for (const key of U1_MAP_CARRY_KEYS) {
         if (!(key in preset)) continue;
 

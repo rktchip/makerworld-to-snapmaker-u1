@@ -473,9 +473,10 @@
       <select id="filamentPresetMode">
         <option value="preserve">Preserve custom/vendor profiles, normalize unchanged Generic</option>
         <option value="force_generic">Force Generic presets</option>
+        <option value="map_u1_system">Map to U1 system presets, keep author tuning</option>
       </select>
     </label>
-    <p class="hint">Maps every filament slot onto a Snapmaker U1 system preset so the project opens without a Customized Preset prompt. Preserve keeps the author's temperatures, fans and related filament values as overrides. Force Generic uses the matching U1 Generic preset defaults.</p>
+    <p class="hint">Preserve keeps custom or vendor source presets as project filaments and normalizes unchanged Generic presets. Force Generic converts every slot to a Generic preset. Map to U1 system presets writes matching Snapmaker U1 system preset names, keeps the author's temperatures, fans and related tuning as overrides, and avoids the Customized Preset prompt.</p>
   </div>
 
   <div class="option-row">

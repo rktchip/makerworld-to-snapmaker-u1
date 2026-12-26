@@ -178,11 +178,13 @@ If a plate cannot be adjusted safely, the complete plate remains unchanged inste
 
 ### Filament setting preservation
 
-Each filament slot is mapped onto a matching Snapmaker U1 system preset, so Snapmaker Orca can open the converted project without a **Customized Preset** prompt.
+Filament-specific project settings are preserved for each source filament whenever possible.
 
-In the default Preserve mode, the author's temperatures, fans, cooling, flow and related filament values are kept as overrides of that system preset. Values above the U1 limits (300 °C nozzle, 100 °C bed) are clamped. Bambu filament start and end G-code is replaced with the U1 system preset G-code.
+This includes settings such as **Maximum Volumetric Speed**, temperatures, cooling settings and other filament overrides stored inside the MakerWorld project.
 
-This keeps the creator's filament behaviour without leaving Bambu preset names that Snapmaker Orca treats as customized filaments.
+This prevents preserved project filaments from silently falling back to unrelated Snapmaker Orca system values.
+
+The optional **Map to U1 system presets** filament mode writes matching Snapmaker U1 system preset names and keeps those author values as listed overrides, so Snapmaker Orca can open the project without a **Customized Preset** prompt.
 
 ---
 
@@ -239,7 +241,9 @@ Imported profiles are stored locally inside the browser and can be updated at an
 
 ### Filament Preset Mode
 
-Choose whether converted filaments keep the author's values on a matching U1 system preset, or use Generic U1 system preset defaults. Both modes write system preset names so Snapmaker Orca does not ask to confirm customized filament G-code.
+- **Preserve custom/vendor profiles, normalize unchanged Generic** *(default)* keeps the existing project-filament behaviour.
+- **Force Generic presets** converts every slot to a Generic preset.
+- **Map to U1 system presets, keep author tuning** maps every slot onto a matching Snapmaker U1 system preset, carries the author's filament values as overrides clamped to the U1 limits, and replaces Bambu filament G-code with the U1 system preset G-code.
 
 ### Converted File Download Method
 
