@@ -1198,7 +1198,10 @@ function buildU1ProjectReportText(project, context = {}) {
     '=== Filaments ===',
     `Source filaments: ${project.filaments?.source?.length || 0}`,
     `Final filament slots: ${project.filaments?.mapped?.ids?.length || 0}`,
-    `Filament preset mode: ${options.filamentPresetMode || 'preserve'}`
+    `Filament preset mode: ${options.filamentPresetMode || 'preserve'}`,
+    `U1 system filament mapping: ${
+      project.analysis?.systemFilamentMap?.enabled ? 'enabled' : 'not applied'
+    }`
   );
 
   const sourceSettings =
@@ -1248,6 +1251,9 @@ function buildU1ProjectReportText(project, context = {}) {
       }`,
 
       `  Final preset: ${formatFilamentValue(finalSettings.filament_settings_id?.[i])}`,
+      `  U1 system preset: ${formatFilamentValue(
+        project.analysis?.systemFilamentMap?.slots?.[i]?.preset
+      )}`,
 
       `  Source vendor: ${
         isAdditionalSlot

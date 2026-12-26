@@ -475,7 +475,7 @@
         <option value="force_generic">Force Generic presets</option>
       </select>
     </label>
-    <p class="hint">Controls whether source filament presets are preserved as project presets or converted to Generic presets.</p>
+    <p class="hint">Maps every filament slot onto a Snapmaker U1 system preset so the project opens without a Customized Preset prompt. Preserve keeps the author's temperatures, fans and related filament values as overrides. Force Generic uses the matching U1 Generic preset defaults.</p>
   </div>
 
   <div class="option-row">
@@ -712,6 +712,8 @@
 <script src="u1_download_settings.js"></script>
 
 <script src="u1_filament_merge.js"></script>
+<script src="u1_system_filament_presets.js"></script>
+<script src="u1_filament_system_map.js"></script>
 <script src="u1_project_merge.js"></script>
 <script src="u1_profile_resolver.js"></script>
 <script src="u1_compatibility.js"></script>
